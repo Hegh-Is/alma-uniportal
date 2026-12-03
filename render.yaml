@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: alma-uniportal-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        value: https://hegh-is.github.io/alma-uniportal/
+      - key: ALLOWED_ORIGINS
+        value: https://hegh-is.github.io,http://localhost:3000,http://127.0.0.1:5500
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PORTAL_CRON_SECRET
+        sync: false

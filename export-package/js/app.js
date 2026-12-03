@@ -20,6 +20,12 @@
   var STORAGE_USER = 'uniportal_vscode_user';
   var STORAGE_COMPARE = 'uniportal_vscode_compare';
   var STORAGE_STORIES = 'uniportal_vscode_stories';
+  var STORAGE_ACCESS_TOKEN = 'uniportal_vscode_access_token';
+  var STORAGE_REFRESH_TOKEN = 'uniportal_vscode_refresh_token';
+  var STORAGE_TOKEN_EXPIRY = 'uniportal_vscode_token_expiry';
+  var API_BASE = String(window.UNIPORTAL_API_BASE || '').replace(/\/+$/, '');
+  var profileSyncQueue = Promise.resolve();
+  var refreshRequest = null;
 
   var DEFAULT_USER = {
     name: '',
@@ -34,9 +40,9 @@
       gpa: 16.5,
       englishLevel: 'B2',
     },
-    savedProgramIds: ['ysu-cs-bsc', 'aua-cs-bsc'],
-    savedMobilityIds: ['erasmus-ka171'],
-    savedJobIds: ['job-ysu-ml'],
+    savedProgramIds: [],
+    savedMobilityIds: [],
+    savedJobIds: [],
     appliedJobIds: [],
   };
 
@@ -91,6 +97,206 @@
     timelineSavedOnly: false,
     timelineSelectedId: null,
   };
+
+  function getAccessToken() {
+    try {
+      return localStorage.getItem(STORAGE_ACCESS_TOKEN) || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function clearSession() {
+    try {
+      localStorage.removeItem(STORAGE_ACCESS_TOKEN);
+      localStorage.removeItem(STORAGE_REFRESH_TOKEN);
+      localStorage.removeItem(STORAGE_TOKEN_EXPIRY);
+    } catch (e) {
+      console.error('Could not clear the sign-in session.', e);
+    }
+  }
+
+  function saveSession(accessToken, refreshToken, expiresAt) {
+    try {
+      localStorage.setItem(STORAGE_ACCESS_TOKEN, accessToken);
+      localStorage.setItem(STORAGE_REFRESH_TOKEN, refreshToken);
+      localStorage.setItem(STORAGE_TOKEN_EXPIRY, String(expiresAt));
+    } catch (e) {
+      throw new Error('This browser could not save the sign-in session.');
+    }
+  }
+
+  function showBackendNotice(message) {
+    var notice = document.getElementById('portal-backend-notice');
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.id = 'portal-backend-notice';
+      notice.setAttribute('role', 'status');
+      notice.setAttribute('aria-live', 'polite');
+      notice.style.cssText =
+        'position:fixed;right:20px;bottom:20px;z-index:10001;max-width:min(420px,calc(100vw - 40px));padding:12px 16px;border-radius:10px;background:#172554;color:#fff;box-shadow:0 12px 30px rgba(15,23,42,.25);font-size:14px;line-height:1.5';
+      document.body.appendChild(notice);
+    }
+    notice.textContent = message;
+    notice.hidden = false;
+    window.clearTimeout(notice.hideTimer);
+    notice.hideTimer = window.setTimeout(function () {
+      notice.hidden = true;
+    }, 7000);
+  }
+
+  async function refreshAccessToken() {
+    if (refreshRequest) return refreshRequest;
+    var refreshToken = '';
+    try {
+      refreshToken = localStorage.getItem(STORAGE_REFRESH_TOKEN) || '';
+    } catch (e) {
+      throw new Error('This browser could not read the sign-in session.');
+    }
+    if (!API_BASE || !refreshToken) {
+      clearSession();
+      throw new Error('Your sign-in session has expired. Please register again.');
+    }
+    refreshRequest = fetch(API_BASE + '/api/auth/refresh', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refreshToken: refreshToken }),
+    }).then(async function (response) {
+      var payload = await response.json().catch(function () { return {}; });
+      if (!response.ok || !payload.access_token || !payload.refresh_token) {
+        if (response.status === 401 || response.status === 400) clearSession();
+        var refreshError = new Error(payload.error || 'Session refresh is temporarily unavailable.');
+        refreshError.status = response.status;
+        throw refreshError;
+      }
+      var expiresAt = Number(payload.expires_at) || Math.floor(Date.now() / 1000) + Number(payload.expires_in || 3600);
+      saveSession(payload.access_token, payload.refresh_token, expiresAt);
+      return payload.access_token;
+    }).finally(function () {
+      refreshRequest = null;
+    });
+    return refreshRequest;
+  }
+
+  async function backendRequest(path, options) {
+    if (!API_BASE) throw new Error('The account service is not configured.');
+    var requestOptions = options || {};
+    var headers = Object.assign({}, requestOptions.headers || {});
+    if (requestOptions.body !== undefined) headers['Content-Type'] = 'application/json';
+    var requiresAuth = requestOptions.auth !== false;
+    if (requiresAuth) {
+      var expiry = 0;
+      try {
+        expiry = Number(localStorage.getItem(STORAGE_TOKEN_EXPIRY)) || 0;
+      } catch (e) {
+        throw new Error('This browser could not read the sign-in session.');
+      }
+      var token = getAccessToken();
+      if (!token) throw new Error('Sign in to use this account feature.');
+      if (expiry && expiry <= Math.floor(Date.now() / 1000) + 60) token = await refreshAccessToken();
+      headers.Authorization = 'Bearer ' + token;
+    }
+    var response = await fetch(API_BASE + path, {
+      method: requestOptions.method || 'GET',
+      headers: headers,
+      body: requestOptions.body === undefined ? undefined : JSON.stringify(requestOptions.body),
+    });
+    if (response.status === 401 && requiresAuth) {
+      var renewedToken = await refreshAccessToken();
+      headers.Authorization = 'Bearer ' + renewedToken;
+      response = await fetch(API_BASE + path, {
+        method: requestOptions.method || 'GET',
+        headers: headers,
+        body: requestOptions.body === undefined ? undefined : JSON.stringify(requestOptions.body),
+      });
+    }
+    var payload = await response.json().catch(function () { return {}; });
+    if (!response.ok) {
+      var requestError = new Error(payload.error || 'The account service is temporarily unavailable.');
+      requestError.status = response.status;
+      throw requestError;
+    }
+    return payload;
+  }
+
+  function getProfilePayload() {
+    return {
+      name: state.user.name || '',
+      emailAlertsOn: Boolean(state.user.jobAlertSubscribed),
+      savedProgramIds: state.user.savedProgramIds || [],
+      savedMobilityIds: state.user.savedMobilityIds || [],
+      savedJobIds: state.user.savedJobIds || [],
+      appliedJobIds: state.user.appliedJobIds || [],
+    };
+  }
+
+  function queueProfileSync() {
+    if (!getAccessToken()) return Promise.resolve();
+    var syncRequest = profileSyncQueue.catch(function () {}).then(function () {
+      return backendRequest('/api/profile', {
+        method: 'PUT',
+        body: getProfilePayload(),
+      });
+    });
+    profileSyncQueue = syncRequest;
+    return syncRequest;
+  }
+
+  function applyServerProfile(profile) {
+    state.user = Object.assign({}, state.user, {
+      name: profile.name,
+      email: profile.email,
+      jobAlertSubscribed: profile.emailAlertsOn,
+      savedProgramIds: profile.savedProgramIds,
+      savedMobilityIds: profile.savedMobilityIds,
+      savedJobIds: profile.savedJobIds,
+      appliedJobIds: profile.appliedJobIds,
+    });
+    saveJson(STORAGE_USER, state.user);
+    renderCurrentPage();
+  }
+
+  async function initializeAccount() {
+    var fragment = new URLSearchParams(window.location.hash.slice(1));
+    var accessToken = fragment.get('access_token');
+    var refreshToken = fragment.get('refresh_token');
+    var isAuthCallback = Boolean(accessToken && refreshToken);
+    if (fragment.get('error')) {
+      var authError = fragment.get('error_description') || 'The email sign-in link could not be verified.';
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      showBackendNotice(authError.replace(/\+/g, ' '));
+      return;
+    }
+    if (accessToken && refreshToken) {
+      var expiresAt = Number(fragment.get('expires_at')) ||
+        Math.floor(Date.now() / 1000) + Number(fragment.get('expires_in') || 3600);
+      try {
+        saveSession(accessToken, refreshToken, expiresAt);
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (error) {
+        showBackendNotice(error.message);
+        return;
+      }
+    }
+    if (!getAccessToken()) return;
+    try {
+      var profile = await backendRequest('/api/profile');
+      applyServerProfile(profile);
+      if (isAuthCallback) {
+        showBackendNotice(state.lang === 'hy'
+          ? 'Էլ․ փոստը հաստատվեց․ Ձեր հաշիվն ու պահպանված ծրագրերը համաժամացվեցին։'
+          : state.lang === 'ru'
+            ? 'Эл. почта подтверждена; профиль и сохранённые программы синхронизированы.'
+            : 'Email confirmed; your profile and saved programs are synced.');
+      }
+    } catch (error) {
+      if (error.status === 401) {
+        clearSession();
+        renderCurrentPage();
+      }
+      showBackendNotice(error.message);
+    }
+  }
 
   function getAllStories() {
     return (state.customStories || []).concat(DATA.STUDENT_STORIES || []);
@@ -261,6 +467,9 @@
     if (idx === -1) state.user.savedProgramIds.push(id);
     else state.user.savedProgramIds.splice(idx, 1);
     saveJson(STORAGE_USER, state.user);
+    queueProfileSync().catch(function (error) {
+      showBackendNotice(error.message + ' Your saved changes remain on this device.');
+    });
     renderCurrentPage();
   }
 
@@ -269,6 +478,9 @@
     if (idx === -1) state.user.savedMobilityIds.push(id);
     else state.user.savedMobilityIds.splice(idx, 1);
     saveJson(STORAGE_USER, state.user);
+    queueProfileSync().catch(function (error) {
+      showBackendNotice(error.message + ' Your saved changes remain on this device.');
+    });
     renderCurrentPage();
   }
 
@@ -277,6 +489,9 @@
     if (idx === -1) state.user.savedJobIds.push(id);
     else state.user.savedJobIds.splice(idx, 1);
     saveJson(STORAGE_USER, state.user);
+    queueProfileSync().catch(function (error) {
+      showBackendNotice(error.message + ' Your saved changes remain on this device.');
+    });
     renderCurrentPage();
   }
 
@@ -1000,6 +1215,9 @@
           if (state.user.appliedJobIds.indexOf(jid) === -1) {
             state.user.appliedJobIds.push(jid);
             saveJson(STORAGE_USER, state.user);
+            queueProfileSync().catch(function (error) {
+              showBackendNotice(error.message + ' Your saved changes remain on this device.');
+            });
           }
           alert(dict.communityPage.applicationSuccess);
           hydrateCommunityPage();
@@ -1489,6 +1707,7 @@
         deadlineUnknown: 'վերջնաժամկետը հրապարակված չէ',
         deadline: 'վերջնաժամկետ',
         noResults: 'Համապատասխան տվյալ չգտա։ Փորձեք նշել բուհը, մասնագիտությունը կամ քաղաքը։',
+        localFallback: 'Սերվերի ԱԲ-ն անհասանելի էր․ պատասխանը կազմվեց տեղային պորտալի տվյալներից։',
       },
       en: {
         button: 'AI Assistant',
@@ -1504,6 +1723,7 @@
         deadlineUnknown: 'deadline not published',
         deadline: 'deadline',
         noResults: 'No matching data found. Try a university, field, or city.',
+        localFallback: 'The server assistant was unavailable; this answer uses the local portal catalog.',
       },
       ru: {
         button: 'AI Консультант',
@@ -1519,6 +1739,7 @@
         deadlineUnknown: 'срок не опубликован',
         deadline: 'срок',
         noResults: 'Подходящие данные не найдены. Уточните вуз, специальность или город.',
+        localFallback: 'Серверный помощник недоступен; ответ составлен по локальным данным портала.',
       },
     }[state.lang] || null;
   }
@@ -1612,9 +1833,14 @@
         name: 'Անուն',
         email: 'Էլ․ փոստ',
         alerts: 'Ստանալ էլ․ փոստով ծանուցումներ պահված ծրագրերի փոփոխությունների մասին',
-        note: 'Սիրված ծրագրերը պահվում են այս սարքում։ Էլ․ նամակների ուղարկումը կաշխատի միայն փոստային ծառայությունը կարգավորելուց հետո։',
+        note: 'Գրանցումը հաստատելու համար ստուգեք ձեր էլ․ փոստը։ Մինչև մուտք գործելը ծրագրերը պահպանվում են այս սարքում։',
         submit: 'Պահպանել',
-        saved: 'Տվյալները պահպանվեցին այս սարքում։ Սիրված ծրագրերը հասանելի են «Պահպանված» բաժնում։',
+        saveChanges: 'Պահպանել փոփոխությունները',
+        sent: 'Հաստատման հղումն ուղարկվեց ձեր էլ․ փոստին։ Բացեք այն՝ հաշիվն ակտիվացնելու և ծրագրերը համաժամացնելու համար։',
+        saved: 'Հաշվի կարգավորումները պահպանվեցին։',
+        signedOut: 'Ելք գործեցիք հաշվից։ Սարքում պահված ծրագրերը մնացել են հասանելի։',
+        signOut: 'Ելք',
+        localOnly: 'Տվյալները պահվեցին միայն այս սարքում․ email ծանուցումները և համաժամացումը ակտիվ չեն։',
         close: 'Փակել',
       },
       en: {
@@ -1624,9 +1850,14 @@
         name: 'Name',
         email: 'Email',
         alerts: 'Email me about updates to my saved programs',
-        note: 'Saved programs stay on this device. Email delivery requires a configured mail service.',
+        note: 'Check your email to confirm registration. Saved programs stay on this device until you sign in.',
         submit: 'Save',
-        saved: 'Your details were saved on this device. Favorite programs are available under Saved.',
+        saveChanges: 'Save changes',
+        sent: 'A confirmation link was sent to your email. Open it to activate your account and sync saved programs.',
+        saved: 'Your account preferences were saved.',
+        signedOut: 'You signed out. Saved programs on this device are still available.',
+        signOut: 'Sign out',
+        localOnly: 'Your details were saved only on this device; email alerts and syncing are inactive.',
         close: 'Close',
       },
       ru: {
@@ -1636,9 +1867,14 @@
         name: 'Имя',
         email: 'Эл. почта',
         alerts: 'Присылать изменения по сохранённым программам на эл. почту',
-        note: 'Сохранённые программы хранятся на этом устройстве. Для отправки писем нужна настройка почтового сервиса.',
+        note: 'Проверьте почту и подтвердите регистрацию. До входа программы хранятся на этом устройстве.',
         submit: 'Сохранить',
-        saved: 'Данные сохранены на этом устройстве. Избранные программы доступны в разделе «Сохранённое».',
+        saveChanges: 'Сохранить изменения',
+        sent: 'Ссылка для подтверждения отправлена. Откройте её, чтобы активировать аккаунт и синхронизировать программы.',
+        saved: 'Настройки аккаунта сохранены.',
+        signedOut: 'Вы вышли из аккаунта. Сохранённые на устройстве программы остались доступны.',
+        signOut: 'Выйти',
+        localOnly: 'Данные сохранены только на этом устройстве; email-уведомления и синхронизация не активны.',
         close: 'Закрыть',
       },
     }[state.lang];
@@ -1646,31 +1882,94 @@
 
   function openRegistrationModal() {
     var copy = getRegistrationCopy();
+    var signedIn = Boolean(getAccessToken());
     openModal(
       '<div class="modal-header"><h2>' + esc(copy.title) + '</h2><button type="button" class="modal-close" data-close-modal aria-label="' + esc(copy.close) + '">×</button></div>' +
       '<form id="portal-registration-form" class="portal-registration-form">' +
         '<label>' + esc(copy.name) + '<input id="registration-name" type="text" required maxlength="100" value="' + esc(state.user.name || '') + '" /></label>' +
-        '<label>' + esc(copy.email) + '<input id="registration-email" type="email" required maxlength="254" value="' + esc(state.user.email || '') + '" /></label>' +
+        '<label>' + esc(copy.email) + '<input id="registration-email" type="email" required maxlength="254" value="' + esc(state.user.email || '') + '"' + (signedIn ? ' readonly' : '') + ' /></label>' +
         '<label class="portal-registration-consent"><input id="registration-alerts" type="checkbox" ' + (state.user.jobAlertSubscribed ? 'checked' : '') + ' /><span>' + esc(copy.alerts) + '</span></label>' +
         '<p class="portal-registration-note">' + esc(copy.note) + '</p>' +
-        '<button type="submit" class="btn btn-primary">' + esc(copy.submit) + '</button>' +
+        '<p id="registration-status" class="portal-registration-note" role="status" aria-live="polite"></p>' +
+        '<button id="registration-submit" type="submit" class="btn btn-primary">' + esc(signedIn ? copy.saveChanges : copy.submit) + '</button>' +
+        (signedIn ? '<button id="registration-sign-out" type="button" class="btn btn-outline">' + esc(copy.signOut) + '</button>' : '') +
       '</form>'
     );
 
     var form = document.getElementById('portal-registration-form');
     if (!form) return;
-    form.onsubmit = function (event) {
+    form.onsubmit = async function (event) {
       event.preventDefault();
-      state.user.name = document.getElementById('registration-name').value.trim();
-      state.user.email = document.getElementById('registration-email').value.trim();
-      state.user.jobAlertSubscribed = document.getElementById('registration-alerts').checked;
-      saveJson(STORAGE_USER, state.user);
-      renderCurrentPage();
-      openModal(
-        '<div class="modal-header"><h2>' + esc(copy.account) + '</h2><button type="button" class="modal-close" data-close-modal aria-label="' + esc(copy.close) + '">×</button></div>' +
-        '<p class="portal-registration-note">' + esc(copy.saved) + '</p>'
-      );
+      var name = document.getElementById('registration-name').value.trim();
+      var email = document.getElementById('registration-email').value.trim();
+      var emailAlertsOn = document.getElementById('registration-alerts').checked;
+      var status = document.getElementById('registration-status');
+      var submit = document.getElementById('registration-submit');
+      status.textContent = '';
+      submit.disabled = true;
+      try {
+        if (signedIn) {
+          var updated = await backendRequest('/api/profile', {
+            method: 'PUT',
+            body: {
+              name: name,
+              emailAlertsOn: emailAlertsOn,
+              savedProgramIds: state.user.savedProgramIds,
+              savedMobilityIds: state.user.savedMobilityIds,
+              savedJobIds: state.user.savedJobIds,
+              appliedJobIds: state.user.appliedJobIds,
+            },
+          });
+          applyServerProfile(updated);
+          status.textContent = copy.saved;
+        } else {
+          await backendRequest('/api/auth/register', {
+            method: 'POST',
+            auth: false,
+            body: {
+              name: name,
+              email: email,
+              emailAlertsOn: emailAlertsOn,
+              savedProgramIds: state.user.savedProgramIds,
+              savedMobilityIds: state.user.savedMobilityIds,
+              savedJobIds: state.user.savedJobIds,
+              appliedJobIds: state.user.appliedJobIds,
+            },
+          });
+          state.user.name = name;
+          state.user.email = email;
+          state.user.jobAlertSubscribed = emailAlertsOn;
+          saveJson(STORAGE_USER, state.user);
+          renderCurrentPage();
+          status.textContent = copy.sent;
+        }
+      } catch (error) {
+        if (!signedIn) {
+          state.user.name = name;
+          state.user.email = email;
+          state.user.jobAlertSubscribed = emailAlertsOn;
+          saveJson(STORAGE_USER, state.user);
+          renderCurrentPage();
+        }
+        status.textContent = (error.message || 'The account service is temporarily unavailable.') +
+          (signedIn ? '' : ' ' + copy.localOnly);
+      } finally {
+        submit.disabled = false;
+      }
     };
+    var signOut = document.getElementById('registration-sign-out');
+    if (signOut) {
+      signOut.onclick = function () {
+        clearSession();
+        state.user.name = '';
+        state.user.email = '';
+        state.user.jobAlertSubscribed = false;
+        saveJson(STORAGE_USER, state.user);
+        renderCurrentPage();
+        closeModal();
+        showBackendNotice(copy.signedOut);
+      };
+    }
   }
 
   function initAssistantWidget() {
@@ -1694,6 +1993,7 @@
     var form = document.getElementById('portal-ai-form');
     var input = document.getElementById('portal-ai-input');
     var messages = document.getElementById('portal-ai-messages');
+    var assistantHistory = [];
 
     function appendMessage(role, text, sources) {
       var row = document.createElement('div');
@@ -1741,14 +2041,52 @@
       toggle.setAttribute('aria-expanded', 'false');
       toggle.focus();
     };
-    form.onsubmit = function (event) {
+    form.onsubmit = async function (event) {
       event.preventDefault();
       var question = input.value.trim();
       if (!question) return;
       appendMessage('user', question);
       input.value = '';
-      var answer = answerLocalAssistant(question);
-      appendMessage('assistant', answer.text, answer.sources);
+      var sendButton = document.getElementById('portal-ai-send');
+      sendButton.disabled = true;
+      try {
+        var result = API_BASE
+          ? await backendRequest('/api/ai/assistant', {
+            method: 'POST',
+            auth: false,
+            body: {
+              question: question,
+              lang: state.lang,
+              history: assistantHistory.slice(-6),
+            },
+          })
+          : null;
+        if (result && typeof result.answer === 'string' && result.answer.trim()) {
+          assistantHistory.push(
+            { role: 'user', text: question },
+            { role: 'assistant', text: result.answer }
+          );
+          appendMessage('assistant', result.answer, result.citedSources);
+        } else {
+          var localAnswer = answerLocalAssistant(question);
+          assistantHistory.push(
+            { role: 'user', text: question },
+            { role: 'assistant', text: localAnswer.text }
+          );
+          appendMessage('assistant', localAnswer.text, localAnswer.sources);
+        }
+      } catch (error) {
+        var fallback = answerLocalAssistant(question);
+        assistantHistory.push(
+          { role: 'user', text: question },
+          { role: 'assistant', text: fallback.text }
+        );
+        appendMessage('assistant', fallback.text, fallback.sources);
+        showBackendNotice(getAssistantCopy().localFallback + ' ' + error.message);
+      } finally {
+        sendButton.disabled = false;
+        input.focus();
+      }
     };
     widget.syncLabels = syncLabels;
   }
@@ -1878,7 +2216,7 @@
     var registerLabel = document.getElementById('registration-cta-label');
     if (registerLabel) {
       var registrationCopy = getRegistrationCopy();
-      registerLabel.textContent = state.user.email ? registrationCopy.account : registrationCopy.register;
+      registerLabel.textContent = getAccessToken() ? registrationCopy.account : registrationCopy.register;
     }
     var assistantWidget = document.getElementById('portal-ai-assistant');
     if (assistantWidget && assistantWidget.syncLabels) assistantWidget.syncLabels();
@@ -1894,5 +2232,6 @@
     if (EFFECTS) EFFECTS.init();
     bindGlobalChromeEventsOnce();
     renderCurrentPage();
+    initializeAccount();
   });
 })();
