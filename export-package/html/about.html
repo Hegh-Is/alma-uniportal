@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="hy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Մեր մասին և Կապ մեզ հետ — ՀՀ ԲՈՒՀ Պորտալ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Միասնական CSS ֆայլեր -->
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body data-page="about">
+    <header id="site-header" class="site-header">
+      <div class="container header-inner">
+        <a href="../index.html" class="brand-link">
+          <img id="custom-logo-img" class="brand-custom-logo" src="../assets/images/alma-logo.jpg" data-default-src="../assets/images/alma-logo.jpg" alt="ALMA — Your path, your future" />
+          <span id="default-logo-badge" class="brand-badge">ՀՀ</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <a href="../index.html" class="nav-link" data-i18n="nav.home">Գլխավոր</a>
+          <a href="programs.html" class="nav-link" data-i18n="nav.programs">Կրթական ծրագրեր</a>
+          <a href="community.html" class="nav-link" data-i18n="nav.community">Համայնք</a>
+          <a href="dashboard.html" class="nav-link" data-i18n="nav.dashboard">Աշխատասենյակ</a>
+          <a href="about.html" class="nav-link active" data-i18n="nav.about">Մեր մասին</a>
+        </nav>
+        <div class="header-actions">
+          <a href="about.html#contact-us" class="btn btn-primary btn-sm" data-i18n="contactBtn">Կապ մեզ հետ</a>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false">☰</button>
+        </div>
+      </div>
+      <div id="mobile-nav" class="mobile-nav">
+        <a href="../index.html" class="nav-link" data-i18n="nav.home">Գլխավոր</a>
+        <a href="programs.html" class="nav-link" data-i18n="nav.programs">Կրթական ծրագրեր</a>
+        <a href="community.html" class="nav-link" data-i18n="nav.community">Համայնք</a>
+        <a href="dashboard.html" class="nav-link" data-i18n="nav.dashboard">Աշխատասենյակ</a>
+        <a href="about.html" class="nav-link active" data-i18n="nav.about">Մեր մասին</a>
+      </div>
+    </header>
+
+    <div id="sub-bar" class="sub-bar">
+      <div class="container sub-bar-inner">
+        <div class="sub-bar-left">
+          <strong style="color: var(--blue-950)">✓ <span data-i18n="subBar.officialSources">Ստուգված պաշտոնական աղբյուրներ</span></strong>
+          <span>·</span>
+          <span class="tabular-nums"><strong id="stat-unis-count">36</strong> <span data-i18n="subBar.universitiesLabel">ԲՈՒՀ</span></span>
+          <span>·</span>
+          <span class="tabular-nums"><strong id="stat-progs-count">30</strong> <span data-i18n="subBar.programsLabel">ծրագիր</span></span>
+        </div>
+        <div class="sub-bar-right">
+          <button type="button" id="open-registration-btn" class="sub-action-btn">✉ <span id="registration-cta-label" data-i18n="registerBtn">Գրանցվել</span></button>
+          <a href="dashboard.html" class="sub-action-btn">★ <span data-i18n="subBar.saved">Պահպանված</span>: <strong id="saved-counter" class="font-mono tabular-nums">0</strong></a>
+          <button type="button" id="open-compare-top" class="sub-action-btn">⇄ <span data-i18n="subBar.compare">Համեմատել</span>: <strong id="compare-counter" class="font-mono tabular-nums">0/4</strong></button>
+          <div class="lang-switcher">
+            <button type="button" class="lang-btn active" data-lang="hy">ՀԱՅ</button>
+            <button type="button" class="lang-btn" data-lang="en">ENG</button>
+            <button type="button" class="lang-btn" data-lang="ru">РУС</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="bg-academic-sapphire hero-section">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-title" data-i18n="aboutPage.title">Մեր մասին, մեթոդաբանություն և կապ</h1>
+            <p class="hero-subtitle" data-i18n="aboutPage.subtitle">
+              «Ապացույցը՝ նախքան խորհուրդը» սկզբունքով կառուցված ՀՀ բարձրագույն կրթության թվային էկոհամակարգ։
+            </p>
+          </div>
+          <div id="hero-parallax-stage" class="hero-parallax-stage">
+            <div class="hero-image-frame" style="height:220px">
+              <img id="hero-parallax-img" class="hero-parallax-img" src="../assets/images/uni_mobility_global.jpg" alt="ՀՀ ԲՈՒՀ Պորտալ" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="container" style="display:flex;flex-direction:column;gap:36px">
+          <!-- Ընդլայնված առաքելություն և վիճակագրություն -->
+          <div class="card" style="padding:28px;display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:center">
+            <img
+              src="../assets/images/uni_library_study.jpg"
+              alt="Ակադեմիական գրադարան"
+              style="width:100%;height:220px;object-fit:cover;border-radius:12px"
+            />
+            <div>
+              <h2 style="margin:0 0 10px;color:var(--blue-950)" data-i18n="aboutPage.storyLeadTitle">Ինչո՞ւ են ՎՊՊՔ ուսանողները ստեղծել այս կայքը</h2>
+              <p style="margin:0 0 12px;font-size:14px;color:var(--slate-700);line-height:1.7" data-i18n="aboutPage.storyLeadBody">
+                Սա ստեղծվել է ՎՊՊՔ (Վանաձորի պետական պոլիտեխնիկական քոլեջ) ուսանողների կողմից՝ իրենց առջև ծառացած խնդիրները լուծելու համար։ Երբ քոլեջն ավարտելիս փորձում էինք բուհ ընտրել, վարձավճարները, քննությունները և մարզային մասնաճյուղերի մասին տվյալները ցրված էին տարբեր կայքերում ու անհարմար PDF ֆայլերում։ Այդ պատճառով որոշեցինք ստեղծել մեկ պարզ կայք։
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:18px;padding-top:12px;border-top:1px solid var(--blue-100);font-size:13px;color:var(--blue-900);font-weight:700">
+                <span class="font-mono tabular-nums"><strong id="about-impact-unis">36</strong> ԲՈՒՀ և մասնաճյուղ</span>
+                <span>·</span>
+                <span class="font-mono tabular-nums">9 քաղաք</span>
+                <span>·</span>
+                <span class="font-mono tabular-nums"><strong id="about-impact-progs">30</strong> ծրագիր</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Մեր թիմը և առաքելությունը -->
+          <div>
+            <div style="margin-bottom:20px">
+              <div style="font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--blue-700)" data-i18n="aboutPage.teamKicker">Մեր ուսանողական թիմը</div>
+              <h2 style="margin:6px 0 0;font-size:26px;color:var(--blue-950)" data-i18n="aboutPage.teamTitle">Ովքե՞ր ենք մենք և ինչ ենք ուզում փոխել</h2>
+              <p style="margin:8px 0 0;font-size:14px;color:var(--slate-600);max-width:680px" data-i18n="aboutPage.teamSubtitle">
+                ՎՊՊՔ ուսանողներ ենք, ովքեր անձամբ անցել են բուհ փնտրելու դժվարությունների միջով և ստեղծել են այս կայքը մյուսների գործը հեշտացնելու համար։
+              </p>
+            </div>
+            <div id="about-team-grid" class="cards-grid"></div>
+          </div>
+
+          <!-- Համակարգում ընդգրկված ԲՈՒՀ-եր -->
+          <div class="card" style="padding:28px">
+            <h2 style="margin:0 0 10px;color:var(--blue-950)">Համակարգում ընդգրկված ԲՈՒՀ-եր և մասնաճյուղեր (<span id="about-unis-total">36</span>)</h2>
+            <div id="about-universities-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:16px"></div>
+          </div>
+
+          <!-- ===============================================================
+               ԿԱՊ ՄԵԶ ՀԵՏ ԲԱԺԻՆ (Խմբագրելի HTML ձևաթուղթ և տվյալներ)
+               =============================================================== -->
+          <section id="contact-us" class="contact-sapphire-box">
+            <div>
+              <h2 style="margin:0;font-size:26px;color:#fff" data-i18n="aboutPage.contactTitle">Կապ մեզ հետ</h2>
+              <p style="margin:10px 0 0;font-size:14px;color:rgba(219,234,254,0.9);line-height:1.6" data-i18n="aboutPage.contactSubtitle">
+                Ունե՞ք հարցեր, առաջարկներ կամ նկատել եք հին տվյալ։ Գրեք մեր ուսանողական թիմին։
+              </p>
+
+              <div class="contact-item">
+                <div class="contact-icon-box">📍</div>
+                <div>
+                  <div style="font-size:12px;color:#bfdbfe">Հասցե</div>
+                  <div style="font-weight:600">Վանաձոր, ՀՀ (ՎՊՊՔ ուսանողական նախաձեռնություն)</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon-box">🎓</div>
+                <div>
+                  <div style="font-size:12px;color:#bfdbfe">Նախաձեռնություն</div>
+                  <div style="font-weight:600">ՎՊՊՔ ուսանողական թիմ</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon-box">✉</div>
+                <div>
+                  <div style="font-size:12px;color:#bfdbfe">Էլ. փոստ</div>
+                  <a href="mailto:info@uniportal.am" class="font-mono" style="font-weight:600">info@uniportal.am</a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon-box">🕒</div>
+                <div>
+                  <div style="font-size:12px;color:#bfdbfe">Կապի եղանակը</div>
+                  <div style="font-weight:600">Առցանց ձևաթղթով և էլ. փոստով (պատասխանում ենք օրվա ընթացքում)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-form-card">
+              <form id="contact-us-form" style="display:flex;flex-direction:column;gap:14px">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                  <div>
+                    <label class="filter-label" for="cu-name">Անուն Ազգանուն</label>
+                    <input id="cu-name" class="input" type="text" required />
+                  </div>
+                  <div>
+                    <label class="filter-label" for="cu-email">Էլ. փոստ</label>
+                    <input id="cu-email" class="input" type="email" required />
+                  </div>
+                </div>
+                <div>
+                  <label class="filter-label" for="cu-subject">Թեմա</label>
+                  <input id="cu-subject" class="input" type="text" required />
+                </div>
+                <div>
+                  <label class="filter-label" for="cu-msg">Ձեր հաղորդագրությունը</label>
+                  <textarea id="cu-msg" class="textarea" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Ուղարկել նամակը</button>
+                <div id="cu-success" class="alert-banner" style="display:none" data-i18n="aboutPage.contactSuccess">
+                  Շնորհակալություն․ ձեր նամակը ուղարկված է ՎՊՊՔ ուսանողական թիմին։ Կպատասխանենք հնարավորինս արագ։
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="compare-tray" class="compare-tray"></div>
+    <div id="global-modal" class="modal-backdrop" role="dialog" aria-modal="true"></div>
+
+    <footer id="site-footer" class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <div class="footer-col-brand">
+            <img class="footer-brand-logo" src="../assets/images/alma-logo.jpg" alt="ALMA — Your path, your future" />
+            <div style="font-size:18px;font-weight:700;color:#fff" data-i18n="brandName">ՀՀ ԲՈՒՀ Պորտալ</div>
+            <p style="margin:4px 0 0;font-size:12px;font-weight:600;color:#7dd3fc" data-i18n="footer.tagline">
+              ՀՀ բուհերի և մարզային մասնաճյուղերի պարզ ուղեցույց
+            </p>
+            <p style="margin:10px 0 0;font-size:12.5px;color:rgba(219,234,254,0.86);line-height:1.6" data-i18n="footer.description">
+              Մեկ հարթակում հավաքված են ՀՀ պետական, մասնավոր, միջազգային բուհերի ու մարզային մասնաճյուղերի վարձավճարները, ընդունելության քննությունները և վերջնաժամկետները։
+            </p>
+            <div class="footer-stats-grid">
+              <div class="footer-stat-box">
+                <div id="footer-unis-count" class="footer-stat-num font-mono tabular-nums">36</div>
+                <div class="footer-stat-lbl" data-i18n="footer.campusesLabel">ԲՈՒՀ և մասնաճյուղ</div>
+              </div>
+              <div class="footer-stat-box">
+                <div id="footer-progs-count" class="footer-stat-num font-mono tabular-nums" style="color:#7dd3fc">30</div>
+                <div class="footer-stat-lbl" data-i18n="footer.programsLabel">Կրթական ծրագիր</div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:12px;color:rgba(219,234,254,0.8);line-height:1.5" data-i18n="footer.coverageCities">
+              Ընդգրկված քաղաքներ (9)՝ Երևան, Գյումրի, Վանաձոր, Գավառ, Գորիս, Կապան, Իջևան, Սիսիան, Եղեգնաձոր
+            </p>
+          </div>
+
+          <div class="footer-col-nav">
+            <h3 class="footer-col-title" data-i18n="footer.navTitle">Պորտալի բաժիններ</h3>
+            <ul class="footer-link-list">
+              <li><a href="../index.html" data-i18n="nav.home">Գլխավոր</a></li>
+              <li><a href="programs.html" data-i18n="nav.programs">Կրթական ծրագրեր</a></li>
+              <li><a href="community.html" data-i18n="nav.community">Համայնք</a></li>
+              <li><a href="dashboard.html" data-i18n="nav.dashboard">Աշխատասենյակ</a></li>
+              <li><a href="about.html" data-i18n="nav.about">Մեր մասին</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col-guide">
+            <h3 class="footer-col-title" data-i18n="footer.exploreTitle">Օգտակար ուղեցույց</h3>
+            <ul class="footer-link-list">
+              <li><a href="../index.html#programs-grid" data-i18n="footer.linkCompare">Բոլոր ծրագրերի համեմատում</a></li>
+              <li><a href="programs.html" data-i18n="footer.linkBranches">Երևանի և մարզային մասնաճյուղեր</a></li>
+              <li><a href="community.html" data-i18n="footer.linkScholarships">Կրթաթոշակներ և Erasmus+</a></li>
+              <li><a href="dashboard.html" data-i18n="footer.linkDeadlines">Վերջնաժամկետներ և Fit Score</a></li>
+              <li><a href="about.html#contact-us" data-i18n="footer.linkReport">Հաղորդել անճշտության մասին</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col-res">
+            <h3 class="footer-col-title" data-i18n="footer.resourcesTitle">Պաշտոնական ռեսուրսներ և կապ</h3>
+            <ul class="footer-link-list">
+              <li><a href="https://escs.am" target="_blank" rel="noopener noreferrer" data-i18n="footer.resEscs">ԿԳՄՍ նախարարություն (escs.am) ↗</a></li>
+              <li><a href="https://atc.am" target="_blank" rel="noopener noreferrer" data-i18n="footer.resAtc">Գնահատման և թեստավորման կենտրոն (atc.am) ↗</a></li>
+              <li><a href="https://anqa.am" target="_blank" rel="noopener noreferrer" data-i18n="footer.resAnqa">Որակի ապահովման կենտրոն (anqa.am) ↗</a></li>
+            </ul>
+            <div class="footer-contact-meta">
+              <div data-i18n="footer.locationLabel">Վանաձոր, ՀՀ (ՎՊՊՔ ուսանողական թիմ)</div>
+              <div><a href="mailto:info@uniportal.am" class="font-mono" style="color:#fff">info@uniportal.am</a></div>
+              <div><a href="about.html#contact-us" style="color:#7dd3fc;font-weight:600" data-i18n="footer.contactLink">Գրել ուսանողական թիմին →</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span data-i18n="footer.copyright">© 2026–2027 ՀՀ ԲՈՒՀ Պորտալ · Ստեղծված է ՎՊՊՔ ուսանողների կողմից</span>
+          <span data-i18n="footer.officialDataNote">Տվյալները վերցված են բուհերի պաշտոնական կայքերից · Չհրապարակված թվերը չեն հորինվում</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Առանձին JavaScript մոդուլներ -->
+    <script src="../js/data.js"></script>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/filters.js"></script>
+    <script src="../js/effects.js"></script>
+    <script src="../js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+/* ==========================================================================
+   ՀՀ ԲՈՒՀ Պորտալ — Դիզայնի փոփոխականներ (Design Tokens)
+   Կապույտ և սպիտակ գունային համակարգ
+   ========================================================================== */
+
+:root {
+  /* Primary Blue & Sapphire Shades */
+  --blue-950: #0a193f;
+  --blue-900: #1e3a8a;
+  --blue-800: #1e40af;
+  --blue-700: #1d4ed8;
+  --blue-600: #2563eb;
+  --blue-500: #3b82f6;
+  --blue-300: #93c5fd;
+  --blue-200: #bfdbfe;
+  --blue-100: #dbeafe;
+  --blue-50: #eff6ff;
+  --sky-300: #7dd3fc;
+
+  /* Neutral White & Slate */
+  --white: #ffffff;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  /* Semantic Accents */
+  --emerald-700: #047857;
+  --emerald-100: #d1fae5;
+  --emerald-50: #ecfdf5;
+  --amber-700: #b45309;
+  --amber-100: #fef3c7;
+  --amber-50: #fffbeb;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Armenian', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --shadow-xs: 0 1px 2px rgba(15, 37, 87, 0.05);
+  --shadow-sm: 0 2px 8px rgba(15, 37, 87, 0.07);
+  --shadow-md: 0 8px 24px rgba(15, 37, 87, 0.12);
+  --shadow-lg: 0 16px 40px rgba(10, 25, 63, 0.22);
+}

@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+}
+
+/* Deep royal & sky blue architectural gradient hero surface */
+.bg-academic-sapphire {
+  background: linear-gradient(135deg, #0a193f 0%, #1e3a8a 48%, #1d4ed8 100%);
+}
+
+/* Subtle glacier blue architectural grid backdrop */
+.bg-blueprint-grid {
+  background-color: #f8fbff;
+  background-image:
+    linear-gradient(to right, rgba(29, 78, 216, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 216, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Header scroll & menu hover effects */
+.header-glass {
+  transition: box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.header-scrolled {
+  box-shadow: 0 8px 28px rgba(15, 37, 87, 0.1);
+  border-bottom-color: rgba(147, 197, 253, 0.7);
+}
+
+.nav-link-fx {
+  position: relative;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-link-fx::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -19px;
+  height: 2px;
+  background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-fx:hover::after,
+.nav-link-fx.nav-link-active::after {
+  transform: scaleX(1);
+}
+
+.nav-link-fx:hover {
+  transform: translateY(-1px);
+}
+
+/* Full-Bleed Multi-Plane 3D Parallax Hero Stage (First-Screen Viewport Scale) */
+.hero-3d-stage {
+  position: relative;
+  overflow: hidden;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  background-color: #0a193f;
+  min-height: clamp(640px, calc(100vh - 102px), 880px);
+  display: flex;
+  align-items: center;
+}
+
+.hero-3d-bg-layer {
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hero-3d-bg-layer video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-3d-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 78% 35%, rgba(56, 189, 248, 0.22) 0%, transparent 52%),
+    linear-gradient(125deg, rgba(10, 25, 63, 0.88) 0%, rgba(15, 37, 87, 0.72) 50%, rgba(29, 78, 216, 0.52) 100%);
+  pointer-events: none;
+}
+
+.hero-3d-grid-layer {
+  position: absolute;
+  inset: -6%;
+  z-index: 2;
+  background-image:
+    linear-gradient(to right, rgba(147, 197, 253, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 197, 253, 0.14) 1px, transparent 1px);
+  background-size: 40px 40px;
+  will-change: transform;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hero-3d-card {
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  box-shadow:
+    0 24px 55px rgba(7, 18, 48, 0.5),
+    0 0 0 1px rgba(147, 197, 253, 0.28);
+}
+
+.catalog-3d-bg-layer {
+  position: absolute;
+  inset: -8% 0;
+  z-index: 0;
+  opacity: 0.065;
+  will-change: transform;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* Student Testimonials interactive hover-scale card */
+.testimonial-story-card {
+  will-change: transform;
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.testimonial-story-card:hover {
+  transform: scale(1.025);
+}
+
+/* Custom subtle blue scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eff6ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #93c5fd;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

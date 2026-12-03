@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ՀՀ ԲՈՒՀ Պորտալ — Գլխավոր</title>
+    <meta name="description" content="ՀՀ համալսարանների միասնական թվային ուղեցույց-պորտալ" />
+
+    <!-- Տառատեսակներ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Միասնական CSS ֆայլեր -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body data-page="home">
+    <!-- ===================================================================
+         ՎԵՐՆԱԳԻՐ ԵՎ ԳԼԽԱՎՈՐ ՄԵՆՅՈՒ (Լոգոյի տեղադրման հնարավորությամբ)
+         =================================================================== -->
+    <header id="site-header" class="site-header">
+      <div class="container header-inner">
+        <!-- Բրենդ և ԼՈԳՈ (Կարող եք փոխել src-ը կամ ներբեռնել բրաուզերից) -->
+        <a href="index.html" class="brand-link">
+          <img
+            id="custom-logo-img"
+            class="brand-custom-logo"
+            src="assets/images/alma-logo.jpg"
+            data-default-src="assets/images/alma-logo.jpg"
+            alt="ALMA — Your path, your future"
+          />
+          <span id="default-logo-badge" class="brand-badge">ՀՀ</span>
+          <span data-i18n="brandName">ՀՀ ԲՈՒՀ Պորտալ</span>
+        </a>
+
+        <!-- Հիմնական մենյու՝ կապված html/ թղթապանակի էջերի հետ -->
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link active" data-i18n="nav.home">Գլխավոր</a>
+          <a href="html/programs.html" class="nav-link" data-i18n="nav.programs">Կրթական ծրագրեր</a>
+          <a href="html/community.html" class="nav-link" data-i18n="nav.community">Համայնք</a>
+          <a href="html/dashboard.html" class="nav-link" data-i18n="nav.dashboard">Աշխատասենյակ</a>
+          <a href="html/about.html" class="nav-link" data-i18n="nav.about">Մեր մասին</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="html/about.html#contact-us" class="btn btn-primary btn-sm" data-i18n="contactBtn">Կապ մեզ հետ</a>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Menu">☰</button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" class="mobile-nav">
+        <a href="index.html" class="nav-link active" data-i18n="nav.home">Գլխավոր</a>
+        <a href="html/programs.html" class="nav-link" data-i18n="nav.programs">Կրթական ծրագրեր</a>
+        <a href="html/community.html" class="nav-link" data-i18n="nav.community">Համայնք</a>
+        <a href="html/dashboard.html" class="nav-link" data-i18n="nav.dashboard">Աշխատասենյակ</a>
+        <a href="html/about.html" class="nav-link" data-i18n="nav.about">Մեր մասին</a>
+      </div>
+    </header>
+
+    <!-- Ենթավահանակ՝ վիճակագրություն, Լոգո/Վիդեո կարգավորում և լեզվի ընտրություն -->
+    <div id="sub-bar" class="sub-bar">
+      <div class="container sub-bar-inner">
+        <div class="sub-bar-left">
+          <strong style="color: var(--blue-950)">✓ <span data-i18n="subBar.officialSources">Ստուգված պաշտոնական աղբյուրներ</span></strong>
+          <span>·</span>
+          <span class="tabular-nums"><strong id="stat-unis-count">36</strong> <span data-i18n="subBar.universitiesLabel">ԲՈՒՀ</span></span>
+          <span>·</span>
+          <span class="tabular-nums"><strong id="stat-progs-count">30</strong> <span data-i18n="subBar.programsLabel">ծրագիր</span></span>
+        </div>
+        <div class="sub-bar-right">
+          <button type="button" id="open-registration-btn" class="sub-action-btn">✉ <span id="registration-cta-label" data-i18n="registerBtn">Գրանցվել</span></button>
+          <a href="html/dashboard.html" class="sub-action-btn">
+            ★ <span data-i18n="subBar.saved">Պահպանված</span>: <strong id="saved-counter" class="font-mono tabular-nums">0</strong>
+          </a>
+          <button type="button" id="open-compare-top" class="sub-action-btn">
+            ⇄ <span data-i18n="subBar.compare">Համեմատել</span>: <strong id="compare-counter" class="font-mono tabular-nums">0/4</strong>
+          </button>
+          <div class="lang-switcher" role="group" aria-label="Language Switcher">
+            <button type="button" class="lang-btn active" data-lang="hy">ՀԱՅ</button>
+            <button type="button" class="lang-btn" data-lang="en">ENG</button>
+            <button type="button" class="lang-btn" data-lang="ru">РУС</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- =================================================================
+           ԳԼԽԱՎՈՐ HERO ԲԱԺԻՆ (Ամբողջ էջի 3D Պարալաքս բեքգրաունդ նկարով)
+           ================================================================= -->
+      <section id="hero-3d-section" class="hero-3d-stage">
+        <!-- Շերտ 1: Ամբողջ էկրանով 3D պարալաքս բեքգրաունդ նկար կամ վիդեո -->
+        <div id="hero-3d-bg" class="hero-3d-bg-layer">
+          <img id="hero-3d-bg-img" src="assets/images/hero_campus_yerevan.jpg" alt="Երևանի համալսարանական կամպուս" />
+          <video
+            id="hero-3d-bg-video"
+            poster="assets/images/hero_campus_yerevan.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            style="display:none"
+          ></video>
+        </div>
+
+        <!-- Շերտ 2: Կապույտ գրադիենտ շղարշ ընթեռնելիության համար -->
+        <div class="hero-3d-scrim"></div>
+
+        <!-- Շերտ 3: Միջանկյալ 3D ճարտարապետական ցանց -->
+        <div id="hero-3d-grid" class="hero-3d-grid-layer"></div>
+
+        <!-- Շերտ 4: Մեծացված հիմնական բովանդակություն և 16:9 3D վիդեո հարթակ -->
+        <div class="container hero-grid hero-3d-content">
+          <div>
+            <p class="hero-kicker" data-i18n="hero.kicker">ՀՀ ԲՈՒՀ-երի պարզ և հարմար ուղեցույց</p>
+            <h1 class="hero-title" data-i18n="hero.title">
+              Համեմատեք ՀՀ բոլոր բուհերի ծրագրերը, վարձավճարները և քննությունները մեկ տեղում
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              Տվյալներ ՀՀ պետական, մասնավոր, միջազգային բուհերի և մարզային մասնաճյուղերի պաշտոնական կայքերից՝ արագ համեմատմամբ։
+            </p>
+
+            <form id="hero-search-form" class="hero-search-form">
+              <input
+                id="hero-search-input"
+                class="hero-search-input"
+                type="text"
+                placeholder="Որոնել ըստ մասնագիտության, բուհի (օր.՝ ԵՊՀ, ՀԱԱՀ) կամ քաղաքի..."
+              />
+              <button type="submit" class="btn btn-bright" data-i18n="hero.searchBtn">Որոնել</button>
+            </form>
+
+            <div class="hero-examples">
+              <button type="button" class="example-chip" data-example="ԻՏ բակալավրիատ Երևանում">ԻՏ բակալավրիատ Երևանում</button>
+              <button type="button" class="example-chip" data-example="ՀԱԱՀ">ՀԱԱՀ ագրարային ծրագրեր</button>
+              <button type="button" class="example-chip" data-example="Գյումրի">Գյումրի կամ Վանաձոր</button>
+            </div>
+
+            <div id="hero-summary-line" style="margin-top:24px;padding-top:18px;border-top:1px solid rgba(96,165,250,0.28);font-size:13px;color:#dbeafe">
+              36 ԲՈՒՀ և մասնաճյուղ · 9 քաղաք · 30 կրթական ծրագիր
+            </div>
+          </div>
+
+          <!-- Աջ կողմի մեծացված 16:9 3D վիդեո հարթակ -->
+          <div>
+            <input id="hero-video-file-input" type="file" accept="video/mp4,video/webm,video/*" style="display:none" />
+            <div id="hero-3d-card" class="hero-3d-card">
+              <div class="hero-3d-card-media">
+                <img id="hero-stage-poster" src="assets/images/uni_library_study.jpg" alt="Համալսարանական գրադարան" />
+                <video
+                  id="hero-stage-video"
+                  poster="assets/images/uni_library_study.jpg"
+                  controls
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  style="display:none"
+                ></video>
+                <div id="hero-video-empty-overlay" class="hero-3d-card-media-overlay">
+                  <button type="button" id="hero-video-pick-btn" class="hero-video-pick-btn">
+                    ▶ Տեղադրել տեսանյութ (.mp4)
+                  </button>
+                  <div style="margin-top:10px;font-size:12px;color:#dbeafe;max-width:290px">
+                    Ընտրեք MP4 ֆայլ կամ տեղադրեք assets/video/campus.mp4 թղթապանակում
+                  </div>
+                </div>
+              </div>
+
+              <div id="hero-video-toolbar" class="hero-video-toolbar">
+                <button type="button" id="hero-video-change-btn" class="hero-video-action">Փոխել վիդեոն</button>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <button type="button" id="hero-video-bg-toggle" class="hero-video-action">Ֆոնային վիդեո</button>
+                  <button type="button" id="hero-video-clear-btn" class="hero-video-action" aria-label="Clear video">✕</button>
+                </div>
+              </div>
+
+              <div class="hero-3d-card-stats">
+                <div class="hero-3d-stat">
+                  <div id="hero-unis-count" class="font-mono tabular-nums" style="font-size:18px;font-weight:700;color:#ffffff">36</div>
+                  <div style="font-size:11px;color:#bfdbfe">ԲՈՒՀ և մասնաճյուղ</div>
+                </div>
+                <div class="hero-3d-stat">
+                  <div id="hero-cities-count" class="font-mono tabular-nums" style="font-size:18px;font-weight:700;color:#7dd3fc">9</div>
+                  <div style="font-size:11px;color:#bfdbfe">Քաղաք</div>
+                </div>
+                <div class="hero-3d-stat">
+                  <div id="hero-progs-count" class="font-mono tabular-nums" style="font-size:18px;font-weight:700;color:#ffffff">30</div>
+                  <div style="font-size:11px;color:#bfdbfe">Ծրագիր</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ՆԿԱՐՆԵՐԻ ՑՈՒՑԱԴՐԱԿԱՆ ԲԱԺԻՆ, ՖԻԼՏՐԵՐ ԵՎ ԾՐԱԳՐԵՐԻ ՔԱՐՏԵՐ
+           ================================================================= -->
+      <section class="page-section bg-blueprint-grid catalog-3d-section">
+        <div id="catalog-bg-parallax" class="catalog-3d-bg-layer">
+          <img src="assets/images/uni_mobility_global.jpg" alt="" />
+        </div>
+        <div class="container" style="position:relative;z-index:10">
+          <!-- 2 Ակադեմիական լուսանկարների բաժին (assets/images/) -->
+          <div class="showcase-grid">
+            <div class="showcase-card">
+              <img src="assets/images/uni_mobility_global.jpg" alt="Համալսարանական միջազգային կրթություն" />
+              <div class="showcase-overlay">
+                <div style="font-weight:700;font-size:16px">ՀՀ բոլոր բուհերի և մասնաճյուղերի ռեսուրսները</div>
+                <div style="font-size:12px;color:#dbeafe;margin-top:4px">Երևան, Գյումրի, Վանաձոր, Գավառ, Գորիս, Կապան, Իջևան, Սիսիան, Եղեգնաձոր</div>
+              </div>
+            </div>
+            <div class="showcase-card">
+              <img src="assets/images/uni_tech_lab.jpg" alt="Տեխնոլոգիական լաբորատորիա" />
+              <div class="showcase-overlay">
+                <div style="font-weight:700;font-size:16px">Գիտական լաբորատորիաներ, ՏՏ և ագրոտեխնոլոգիաներ</div>
+                <div style="font-size:12px;color:#dbeafe;margin-top:4px">ՀԱՊՀ, ԵՊՀ, ՀԱԱՀ և միջազգային համագործակցություն</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Որոնման ֆիլտրեր + Ծրագրերի ցանկ -->
+          <div class="catalog-layout">
+            <aside class="filter-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <h2 style="margin:0;font-size:15px;color:var(--blue-950)" data-i18n="filters.title">Արագ և ընդլայնված ֆիլտրեր</h2>
+                <button type="button" id="reset-filters-btn" class="sub-action-btn" style="color:var(--blue-700)" data-i18n="hero.clearFilters">Մաքրել</button>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="flt-uni" data-i18n="filters.university">ԲՈՒՀ</label>
+                <select id="flt-uni" class="select"></select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="flt-city" data-i18n="filters.city">Քաղաք</label>
+                <select id="flt-city" class="select"></select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="flt-field" data-i18n="filters.field">Ոլորտ</label>
+                <select id="flt-field" class="select"></select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="flt-degree" data-i18n="filters.degree">Կրթական աստիճան</label>
+                <select id="flt-degree" class="select">
+                  <option value="all">Բոլոր աստիճանները</option>
+                  <option value="bachelor">Բակալավրիատ</option>
+                  <option value="master">Մագիստրատուրա</option>
+                  <option value="phd">Ասպիրանտուրա</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="flt-lang" data-i18n="filters.language">Ուսուցման լեզու</label>
+                <select id="flt-lang" class="select">
+                  <option value="all">Բոլոր լեզուները</option>
+                  <option value="hy">Հայերեն</option>
+                  <option value="en">Անգլերեն</option>
+                  <option value="ru">Ռուսերեն</option>
+                  <option value="fr">Ֆրանսերեն / Հայերեն</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="flt-tuition">
+                  <span data-i18n="filters.maxTuition">Առավելագույն վարձ</span>: <strong id="flt-tuition-val" class="font-mono">5,000,000</strong>
+                </label>
+                <input id="flt-tuition" type="range" min="300000" max="5000000" step="100000" value="5000000" style="width:100%" />
+              </div>
+
+              <div class="filter-group">
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+                  <input id="flt-schol" type="checkbox" />
+                  <span data-i18n="filters.scholarshipOnly">Միայն կրթաթոշակի հնարավորությամբ</span>
+                </label>
+              </div>
+            </aside>
+
+            <div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;background:#fff;padding:14px 18px;border-radius:12px;border:1px solid var(--blue-200)">
+                <div style="font-size:14px;font-weight:700;color:var(--blue-950)">
+                  <span data-i18n="filters.resultsCount">Գտնվել է ծրագիր</span>: <span id="results-count" class="font-mono">0</span>
+                  <span id="results-active-keywords" class="active-keywords-hint"></span>
+                </div>
+                <select id="flt-sort" class="select" style="width:auto">
+                  <option value="fit_desc">Ըստ Fit Score-ի</option>
+                  <option value="tuition_asc">Վարձը՝ աճման կարգով</option>
+                  <option value="tuition_desc">Վարձը՝ նվազման կարգով</option>
+                </select>
+              </div>
+
+              <!-- Ծրագրերի քարտերը լցվում են js/app.js-ով -->
+              <div id="programs-grid" class="cards-grid"></div>
+            </div>
+          </div>
+
+          <!-- ՏԵՍԱՆՅՈՒԹԻ ՊԱՏՐԱՍՏԻ ԲԱԺԻՆ (Եթե ցանկանում եք ավելացնել տեսանյութ assets/video/campus.mp4, հանեք մեկնաբանությունը)
+          <section id="video-showcase" class="video-showcase-box">
+            <div class="video-frame">
+              <video controls poster="assets/images/uni_mobility_global.jpg">
+                <source src="assets/video/campus.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </section>
+          -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Համեմատման վահանակ և մոդալ պատուհան -->
+    <div id="compare-tray" class="compare-tray"></div>
+    <div id="global-modal" class="modal-backdrop" role="dialog" aria-modal="true"></div>
+
+    <!-- Հարստացված և ինֆորմատիվ էջատակ -->
+    <footer id="site-footer" class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <div class="footer-col-brand">
+            <img class="footer-brand-logo" src="assets/images/alma-logo.jpg" alt="ALMA — Your path, your future" />
+            <div style="font-size:18px;font-weight:700;color:#fff" data-i18n="brandName">ՀՀ ԲՈՒՀ Պորտալ</div>
+            <p style="margin:4px 0 0;font-size:12px;font-weight:600;color:#7dd3fc" data-i18n="footer.tagline">
+              ՀՀ բուհերի և մարզային մասնաճյուղերի պարզ ուղեցույց
+            </p>
+            <p style="margin:10px 0 0;font-size:12.5px;color:rgba(219,234,254,0.86);line-height:1.6" data-i18n="footer.description">
+              Մեկ հարթակում հավաքված են ՀՀ պետական, մասնավոր, միջազգային բուհերի ու մարզային մասնաճյուղերի վարձավճարները, ընդունելության քննությունները և վերջնաժամկետները։
+            </p>
+            <div class="footer-stats-grid">
+              <div class="footer-stat-box">
+                <div id="footer-unis-count" class="footer-stat-num font-mono tabular-nums">36</div>
+                <div class="footer-stat-lbl" data-i18n="footer.campusesLabel">ԲՈՒՀ և մասնաճյուղ</div>
+              </div>
+              <div class="footer-stat-box">
+                <div id="footer-progs-count" class="footer-stat-num font-mono tabular-nums" style="color:#7dd3fc">30</div>
+                <div class="footer-stat-lbl" data-i18n="footer.programsLabel">Կրթական ծրագիր</div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:12px;color:rgba(219,234,254,0.8);line-height:1.5" data-i18n="footer.coverageCities">
+              Ընդգրկված քաղաքներ (9)՝ Երևան, Գյումրի, Վանաձոր, Գավառ, Գորիս, Կապան, Իջևան, Սիսիան, Եղեգնաձոր
+            </p>
+          </div>
+
+          <div class="footer-col-nav">
+            <h3 class="footer-col-title" data-i18n="footer.navTitle">Պորտալի բաժիններ</h3>
+            <ul class="footer-link-list">
+              <li><a href="index.html" data-i18n="nav.home">Գլխավոր</a></li>
+              <li><a href="html/programs.html" data-i18n="nav.programs">Կրթական ծրագրեր</a></li>
+              <li><a href="html/community.html" data-i18n="nav.community">Համայնք</a></li>
+              <li><a href="html/dashboard.html" data-i18n="nav.dashboard">Աշխատասենյակ</a></li>
+              <li><a href="html/about.html" data-i18n="nav.about">Մեր մասին</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col-guide">
+            <h3 class="footer-col-title" data-i18n="footer.exploreTitle">Օգտակար ուղեցույց</h3>
+            <ul class="footer-link-list">
+              <li><a href="index.html#programs-grid" data-i18n="footer.linkCompare">Բոլոր ծրագրերի համեմատում</a></li>
+              <li><a href="html/programs.html" data-i18n="footer.linkBranches">Երևանի և մարզային մասնաճյուղեր</a></li>
+              <li><a href="html/community.html" data-i18n="footer.linkScholarships">Կրթաթոշակներ և Erasmus+</a></li>
+              <li><a href="html/dashboard.html" data-i18n="footer.linkDeadlines">Վերջնաժամկետներ և Fit Score</a></li>
+              <li><a href="html/about.html#contact-us" data-i18n="footer.linkReport">Հաղորդել անճշտության մասին</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col-res">
+            <h3 class="footer-col-title" data-i18n="footer.resourcesTitle">Պաշտոնական ռեսուրսներ և կապ</h3>
+            <ul class="footer-link-list">
+              <li><a href="https://escs.am" target="_blank" rel="noopener noreferrer" data-i18n="footer.resEscs">ԿԳՄՍ նախարարություն (escs.am) ↗</a></li>
+              <li><a href="https://atc.am" target="_blank" rel="noopener noreferrer" data-i18n="footer.resAtc">Գնահատման և թեստավորման կենտրոն (atc.am) ↗</a></li>
+              <li><a href="https://anqa.am" target="_blank" rel="noopener noreferrer" data-i18n="footer.resAnqa">Որակի ապահովման կենտրոն (anqa.am) ↗</a></li>
+            </ul>
+            <div class="footer-contact-meta">
+              <div data-i18n="footer.locationLabel">Վանաձոր, ՀՀ (ՎՊՊՔ ուսանողական թիմ)</div>
+              <div><a href="mailto:info@uniportal.am" class="font-mono" style="color:#fff">info@uniportal.am</a></div>
+              <div><a href="html/about.html#contact-us" style="color:#7dd3fc;font-weight:600" data-i18n="footer.contactLink">Գրել ուսանողական թիմին →</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span data-i18n="footer.copyright">© 2026–2027 ՀՀ ԲՈՒՀ Պորտալ · Ստեղծված է ՎՊՊՔ ուսանողների կողմից</span>
+          <span data-i18n="footer.officialDataNote">Տվյալները վերցված են բուհերի պաշտոնական կայքերից · Չհրապարակված թվերը չեն հորինվում</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Առանձին JavaScript մոդուլներ -->
+    <script src="js/data.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

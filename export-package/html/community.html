@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="hy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ակադեմիական համայնք և կարիերա — ՀՀ ԲՈՒՀ Պորտալ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Միասնական CSS ֆայլեր -->
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body data-page="community">
+    <header id="site-header" class="site-header">
+      <div class="container header-inner">
+        <a href="../index.html" class="brand-link">
+          <img id="custom-logo-img" class="brand-custom-logo" src="../assets/images/alma-logo.jpg" data-default-src="../assets/images/alma-logo.jpg" alt="ALMA — Your path, your future" />
+          <span id="default-logo-badge" class="brand-badge">ՀՀ</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <a href="../index.html" class="nav-link" data-i18n="nav.home">Գլխավոր</a>
+          <a href="programs.html" class="nav-link" data-i18n="nav.programs">Կրթական ծրագրեր</a>
+          <a href="community.html" class="nav-link active" data-i18n="nav.community">Համայնք</a>
+          <a href="dashboard.html" class="nav-link" data-i18n="nav.dashboard">Աշխատասենյակ</a>
+          <a href="about.html" class="nav-link" data-i18n="nav.about">Մեր մասին</a>
+        </nav>
+        <div class="header-actions">
+          <a href="about.html#contact-us" class="btn btn-primary btn-sm" data-i18n="contactBtn">Կապ մեզ հետ</a>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false">☰</button>
+        </div>
+      </div>
+      <div id="mobile-nav" class="mobile-nav">
+        <a href="../index.html" class="nav-link" data-i18n="nav.home">Գլխավոր</a>
+        <a href="programs.html" class="nav-link" data-i18n="nav.programs">Կրթական ծրագրեր</a>
+        <a href="community.html" class="nav-link active" data-i18n="nav.community">Համայնք</a>
+        <a href="dashboard.html" class="nav-link" data-i18n="nav.dashboard">Աշխատասենյակ</a>
+        <a href="about.html" class="nav-link" data-i18n="nav.about">Մեր մասին</a>
+      </div>
+    </header>
+
+    <div id="sub-bar" class="sub-bar">
+      <div class="container sub-bar-inner">
+        <div class="sub-bar-left">
+          <strong style="color: var(--blue-950)">✓ <span data-i18n="subBar.officialSources">Ստուգված պաշտոնական աղբյուրներ</span></strong>
+          <span>·</span>
+          <span class="tabular-nums"><strong id="stat-unis-count">24</strong> <span data-i18n="subBar.universitiesLabel">ԲՈՒՀ</span></span>
+          <span>·</span>
+          <span class="tabular-nums"><strong id="stat-progs-count">21</strong> <span data-i18n="subBar.programsLabel">ծրագիր</span></span>
+        </div>
+        <div class="sub-bar-right">
+          <button type="button" id="open-registration-btn" class="sub-action-btn">✉ <span id="registration-cta-label" data-i18n="registerBtn">Գրանցվել</span></button>
+          <a href="dashboard.html" class="sub-action-btn">★ <span data-i18n="subBar.saved">Պահպանված</span>: <strong id="saved-counter" class="font-mono tabular-nums">0</strong></a>
+          <button type="button" id="open-compare-top" class="sub-action-btn">⇄ <span data-i18n="subBar.compare">Համեմատել</span>: <strong id="compare-counter" class="font-mono tabular-nums">0/4</strong></button>
+          <div class="lang-switcher">
+            <button type="button" class="lang-btn active" data-lang="hy">ՀԱՅ</button>
+            <button type="button" class="lang-btn" data-lang="en">ENG</button>
+            <button type="button" class="lang-btn" data-lang="ru">РУС</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="bg-academic-sapphire hero-section">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-title" data-i18n="communityPage.title">Ակադեմիական համայնք և կարիերա</h1>
+            <p class="hero-subtitle" data-i18n="communityPage.subtitle">
+              Ուսանողական միջոցառումների միասնական լրահոս և դասախոսական/գիտական թափուր հաստիքների շտեմարան։
+            </p>
+          </div>
+          <div id="hero-parallax-stage" class="hero-parallax-stage">
+            <div class="hero-image-frame" style="height:220px">
+              <img id="hero-parallax-img" class="hero-parallax-img" src="../assets/images/uni_tech_lab.jpg" alt="Ակադեմիական համայնք" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="container">
+          <div class="tabs-row" style="justify-content:space-between;align-items:center">
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button type="button" class="tab-btn active" data-ctab="news" data-i18n="communityPage.tabNews">Ուսանողական նորություններ և միջոցառումներ</button>
+              <button type="button" class="tab-btn" data-ctab="jobs" data-i18n="communityPage.tabJobs">Ակադեմիական կարիերա (Թափուր հաստիքներ)</button>
+            </div>
+            <button type="button" id="toggle-story-form-btn" class="btn btn-primary btn-sm" data-i18n="communityPage.shareStoryBtn">Կիսվել ուսանողական պատմությամբ</button>
+          </div>
+
+          <form id="community-story-form" class="card" style="display:none;margin-bottom:24px;padding:24px;gap:14px">
+            <h3 style="margin:0;color:var(--blue-950)">Հրապարակեք ձեր ուսանողական պատմությունը</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+              <input id="cs-name" class="input" type="text" placeholder="Անուն Ազգանուն" required />
+              <select id="cs-uni" class="select"></select>
+              <input id="cs-program" class="input" type="text" placeholder="Մասնագիտություն և կուրս" />
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+              <input id="cs-title" class="input" type="text" placeholder="Պատմության վերնագիր" required />
+              <input id="cs-outcome" class="input" type="text" placeholder="Հիմնական արդյունքը (օր.՝ կրթաթոշակ, Erasmus+)" />
+            </div>
+            <textarea id="cs-body" class="textarea" rows="3" placeholder="Պատմեք ձեր փորձառության մասին..." required></textarea>
+            <div style="display:flex;justify-content:flex-end;gap:10px">
+              <button type="submit" class="btn btn-primary btn-sm">Հրապարակել պատմությունը</button>
+            </div>
+          </form>
+
+          <div id="community-stories-section" style="margin-bottom:36px">
+            <div style="margin-bottom:18px">
+              <h2 style="margin:0;font-size:22px;color:var(--blue-950)" data-i18n="communityPage.storiesTitle">Ուսանողական պատմություններ և փորձառություն</h2>
+              <p style="margin:6px 0 0;font-size:14px;color:var(--slate-600)" data-i18n="communityPage.storiesSubtitle">
+                Իրական ուսանողների պատմություններ ՀՀ բուհերից և մարզային մասնաճյուղերից։
+              </p>
+            </div>
+            <div id="community-stories-grid" class="cards-grid-3"></div>
+          </div>
+
+          <h2 id="community-events-heading" style="margin:0 0 18px;font-size:20px;color:var(--blue-950)" data-i18n="communityPage.eventsTitle">
+            Պաշտոնական միջոցառումներ, օլիմպիադաներ և բաց դռների օրեր
+          </h2>
+          <div id="community-page-content" class="cards-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="compare-tray" class="compare-tray"></div>
+    <div id="global-modal" class="modal-backdrop" role="dialog" aria-modal="true"></div>
+
+    <footer id="site-footer" class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <div class="footer-col-brand">
+            <img class="footer-brand-logo" src="../assets/images/alma-logo.jpg" alt="ALMA — Your path, your future" />
+            <div style="font-size:18px;font-weight:700;color:#fff" data-i18n="brandName">ՀՀ ԲՈՒՀ Պորտալ</div>
+            <p style="margin:4px 0 0;font-size:12px;font-weight:600;color:#7dd3fc" data-i18n="footer.tagline">
+              ՀՀ բուհերի և մարզային մասնաճյուղերի պարզ ուղեցույց
+            </p>
+            <p style="margin:10px 0 0;font-size:12.5px;color:rgba(219,234,254,0.86);line-height:1.6" data-i18n="footer.description">
+              Մեկ հարթակում հավաքված են ՀՀ պետական, մասնավոր, միջազգային բուհերի ու մարզային մասնաճյուղերի վարձավճարները, ընդունելության քննությունները և վերջնաժամկետները։
+            </p>
+            <div class="footer-stats-grid">
+              <div class="footer-stat-box">
+                <div id="footer-unis-count" class="footer-stat-num font-mono tabular-nums">36</div>
+                <div class="footer-stat-lbl" data-i18n="footer.campusesLabel">ԲՈՒՀ և մասնաճյուղ</div>
+              </div>
+              <div class="footer-stat-box">
+                <div id="footer-progs-count" class="footer-stat-num font-mono tabular-nums" style="color:#7dd3fc">30</div>
+                <div class="footer-stat-lbl" data-i18n="footer.programsLabel">Կրթական ծրագիր</div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:12px;color:rgba(219,234,254,0.8);line-height:1.5" data-i18n="footer.coverageCities">
+              Ընդգրկված քաղաքներ (9)՝ Երևան, Գյումրի, Վանաձոր, Գավառ, Գորիս, Կապան, Իջևան, Սիսիան, Եղեգնաձոր
+            </p>
+          </div>
+
+          <div class="footer-col-nav">
+            <h3 class="footer-col-title" data-i18n="footer.navTitle">Պորտալի բաժիններ</h3>
+            <ul class="footer-link-list">
+              <li><a href="../index.html" data-i18n="nav.home">Գլխավոր</a></li>
+              <li><a href="programs.html" data-i18n="nav.programs">Կրթական ծրագրեր</a></li>
+              <li><a href="community.html" data-i18n="nav.community">Համայնք</a></li>
+              <li><a href="dashboard.html" data-i18n="nav.dashboard">Աշխատասենյակ</a></li>
+              <li><a href="about.html" data-i18n="nav.about">Մեր մասին</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col-guide">
+            <h3 class="footer-col-title" data-i18n="footer.exploreTitle">Օգտակար ուղեցույց</h3>
+            <ul class="footer-link-list">
+              <li><a href="../index.html#programs-grid" data-i18n="footer.linkCompare">Բոլոր ծրագրերի համեմատում</a></li>
+              <li><a href="programs.html" data-i18n="footer.linkBranches">Երևանի և մարզային մասնաճյուղեր</a></li>
+              <li><a href="community.html" data-i18n="footer.linkScholarships">Կրթաթոշակներ և Erasmus+</a></li>
+              <li><a href="dashboard.html" data-i18n="footer.linkDeadlines">Վերջնաժամկետներ և Fit Score</a></li>
+              <li><a href="about.html#contact-us" data-i18n="footer.linkReport">Հաղորդել անճշտության մասին</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col-res">
+            <h3 class="footer-col-title" data-i18n="footer.resourcesTitle">Պաշտոնական ռեսուրսներ և կապ</h3>
+            <ul class="footer-link-list">
+              <li><a href="https://escs.am" target="_blank" rel="noopener noreferrer" data-i18n="footer.resEscs">ԿԳՄՍ նախարարություն (escs.am) ↗</a></li>
+              <li><a href="https://atc.am" target="_blank" rel="noopener noreferrer" data-i18n="footer.resAtc">Գնահատման և թեստավորման կենտրոն (atc.am) ↗</a></li>
+              <li><a href="https://anqa.am" target="_blank" rel="noopener noreferrer" data-i18n="footer.resAnqa">Որակի ապահովման կենտրոն (anqa.am) ↗</a></li>
+            </ul>
+            <div class="footer-contact-meta">
+              <div data-i18n="footer.locationLabel">Վանաձոր, ՀՀ (ՎՊՊՔ ուսանողական թիմ)</div>
+              <div><a href="mailto:info@uniportal.am" class="font-mono" style="color:#fff">info@uniportal.am</a></div>
+              <div><a href="about.html#contact-us" style="color:#7dd3fc;font-weight:600" data-i18n="footer.contactLink">Գրել ուսանողական թիմին →</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span data-i18n="footer.copyright">© 2026–2027 ՀՀ ԲՈՒՀ Պորտալ · Ստեղծված է ՎՊՊՔ ուսանողների կողմից</span>
+          <span data-i18n="footer.officialDataNote">Տվյալները վերցված են բուհերի պաշտոնական կայքերից · Չհրապարակված թվերը չեն հորինվում</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Առանձին JavaScript մոդուլներ -->
+    <script src="../js/data.js"></script>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/filters.js"></script>
+    <script src="../js/effects.js"></script>
+    <script src="../js/app.js"></script>
+  </body>
+</html>
